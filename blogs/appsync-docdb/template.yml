@@ -121,7 +121,7 @@ Resources:
       DBClusterIdentifier: !Sub "${AWS::StackName}-Appsync-Demo-Cluster"
       MasterUsername: "Bloguser"
       MasterUserPassword: !Sub "${DocDbpassword}"
-      EngineVersion: 4.0.0
+      EngineVersion: 5.0.0
       DBSubnetGroupName: !Ref BlogDBSubnetGroup
       StorageEncrypted : true
       VpcSecurityGroupIds:
@@ -172,7 +172,7 @@ Resources:
         Properties:
           Description: "This layer contains libraries required to run Lambda function"
           CompatibleRuntimes:
-            - nodejs12.x
+            - nodejs24.x
           ContentUri: layer-blog.zip
           LayerName: !Sub "${AWS::StackName}-Libraries"
           LicenseInfo: 'MIT'
@@ -182,7 +182,7 @@ Resources:
           FunctionName: !Sub ${AWS::StackName}-appsync-DocDBFn
           Description: "This Lambda will get invoked by the appsync api"
           Handler: index.handler
-          Runtime: nodejs12.x
+          Runtime: nodejs24.x
           Timeout: 5
           CodeUri: index.zip
           Layers:
@@ -255,7 +255,7 @@ Resources:
           !Sub |
             #!/bin/bash -xe
             yum update -y
-            wget https://s3.amazonaws.com/rds-downloads/rds-combined-ca-bundle.pem
+            wget https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
             wget https://s3.amazonaws.com/aws-database-blog/artifacts/DBBLOG-922/friendsEpisodes.csv
 
             echo -e "[mongodb-org-4.0] \nname=MongoDB Repository\nbaseurl=https://repo.mongodb.org/yum/amazon/2013.03/mongodb-org/4.0/x86_64/\ngpgcheck=1 \nenabled=1 \ngpgkey=https://www.mongodb.org/static/pgp/server-4.0.asc" | sudo tee /etc/yum.repos.d/mongodb-org-4.0.repo
@@ -263,7 +263,7 @@ Resources:
             
             mongoimport  \
             --host=${BlogDocBCluster.Endpoint}:27017 \
-            --sslCAFile rds-combined-ca-bundle.pem \
+            --sslCAFile global-bundle.pem \
             --collection=friendsEpisodes \
             --db=friends \
             --file=friendsEpisodes.csv \
