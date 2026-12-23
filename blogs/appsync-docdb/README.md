@@ -13,11 +13,11 @@ Important: This application uses various AWS services and there are costs associ
 
 * An AWS account
 * Permissions to create/modify AWS resources such as Amazon S3, Amazon VPC, Amazon DocumentDB, Amazon EC2 and Security Groups,AWS Secrets Manager,AWS IAM Policies and Roles,  AWS Lambda Function and Layer, AWS CloudFormation, AWS CLI, AWS SAM CLI.
-* Familiarity with GraphQL, AWS Lambda, AWS Secrets Manager, Amazon DocumentDB 4.0 (with MongoDB compatibility), AWS IAM Policies and Roles, basic Git, Github operations.
+* Familiarity with GraphQL, AWS Lambda, AWS Secrets Manager, Amazon DocumentDB 5.0 (with MongoDB compatibility), AWS IAM Policies and Roles, basic Git, Github operations.
 * AWS CLI already configured with Administrator permission
 * AWS SAM CLI installed - minimum version 0.48.
 * Git Already installed and Configured
-* [NodeJS 12.x installed](https://nodejs.org/en/download/),
+* [Node.js 20.19 or later installed](https://nodejs.org/en/download/) (the Lambda function runs on the Node.js 24 runtime), make, curl and zip,
 refer to the [BLOG](https://aws.amazon.com/blogs/database/build-a-graphql-api-for-amazon-documentdb-with-mongodb-compatibility-using-aws-appsync/) prerequisites section for more details.
 
 ## Installation Instructions
